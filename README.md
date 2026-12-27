@@ -6,7 +6,5 @@
 
 <img src="./assets/banner.svg" alt="Hi, I'm donutlover67" width="100%">
 
-- 👀 I'm interested in [what you're into]
-- 🌱 I'm currently learning [what you're learning]
-- 🍩 I'm looking to collaborate on [projects you'd like to join]
-- 📫 You can reach me at [a link or public email]
+- 🌱 I'm currently tinkering with [i want you to take whatever most recent public repository i made the last commit in, its title, and put it here]
+- 📫 You can reach me at https://www.linkedin.com/in/bryan-xia-b64622325/
