@@ -1,0 +1,11 @@
+# The words between "I'm currently" and your latest repo's title.
+# One per line; a different one shows each week. Lines starting with # are ignored.
+
+tinkering with
+working on
+experimenting with
+building
+playing around with
+developing
+digging into
+refining

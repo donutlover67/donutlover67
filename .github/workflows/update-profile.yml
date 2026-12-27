@@ -6,7 +6,7 @@ on:
   workflow_dispatch: # the "Run workflow" button in the Actions tab
   push:
     branches: [main]
-    paths: [phrases.txt, scripts/update_profile.py, .github/workflows/update-profile.yml]
+    paths: [openers.txt, scripts/update_profile.py, .github/workflows/update-profile.yml]
 
 permissions:
   contents: write

@@ -1,8 +1,7 @@
-"""Fill in the "I'm currently ..." line in README.md from phrases.txt.
+"""Fill in the "I'm currently ..." line in README.md with the latest repo's title.
 
 Uses the owner's most recently pushed public repo (any branch), skipping forks
-and this profile repo. A repo with no phrases uses its GitHub description; a
-repo with neither is skipped.
+and this profile repo. The opening words come from openers.txt.
 """
 import json
 import os
@@ -15,18 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SPOT = re.compile(r"(<!--now-->).*?(<!--/now-->)", re.S)
 
 
-def load_phrases(text):
-    phrases, current = {}, None
-    for line in map(str.strip, text.splitlines()):
-        if not line or line.startswith("#"):
-            continue
-        if line.startswith("[") and line.endswith("]"):
-            current = phrases.setdefault(line[1:-1].strip().lower(), [])
-        elif current is None:
-            raise SystemExit(f"phrases.txt: put a [repo name] above this line: {line}")
-        else:
-            current.append(line)
-    return phrases
+def load_openers(text):
+    lines = map(str.strip, text.splitlines())
+    return [line for line in lines if line and not line.startswith("#")]
 
 
 def fetch_repos(owner):
@@ -42,39 +32,33 @@ def fetch_repos(owner):
         return json.load(response)
 
 
-def choose(repos, phrases, this_repo, week):
+def latest(repos, this_repo):
     repos = [
         r for r in repos
         if not r["private"] and not r["fork"] and r["pushed_at"]
         and r["full_name"].lower() != this_repo.lower()
     ]
-    for repo in sorted(repos, key=lambda r: r["pushed_at"], reverse=True):
-        options = phrases.get(repo["name"].lower())
-        if options:
-            return options[week % len(options)]
-        description = " ".join((repo["description"] or "").split()).rstrip(".")
-        if description:
-            print(f"No phrases for {repo['name']}; using its GitHub description.")
-            return f"working on a new project: {description}"
-        print(f"Skipping {repo['name']}: no phrases and no GitHub description.")
-    return None
+    return max(repos, key=lambda r: r["pushed_at"], default=None)
 
 
 def main():
     this_repo = os.environ["GITHUB_REPOSITORY"]
-    phrases = load_phrases((ROOT / "phrases.txt").read_text(encoding="utf-8"))
-    week = date.today().toordinal() // 7
-    phrase = choose(fetch_repos(this_repo.split("/")[0]), phrases, this_repo, week)
-    if phrase is None:
-        print("Nothing to show; leaving README.md alone.")
+    openers = load_openers((ROOT / "openers.txt").read_text(encoding="utf-8"))
+    if not openers:
+        raise SystemExit("openers.txt needs at least one line, such as: working on")
+    repo = latest(fetch_repos(this_repo.split("/")[0]), this_repo)
+    if repo is None:
+        print("No public repo to show; leaving README.md alone.")
         return
+    opener = openers[date.today().toordinal() // 7 % len(openers)]
+    line = f"{opener} [{repo['name']}]({repo['html_url']})"
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
-    new, count = SPOT.subn(lambda m: m[1] + phrase + m[2], text, count=1)
+    new, count = SPOT.subn(lambda m: m[1] + line + m[2], text, count=1)
     if not count:
         raise SystemExit("README.md is missing the <!--now--> and <!--/now--> markers.")
     readme.write_text(new, encoding="utf-8")
-    print(f"I'm currently {phrase}")
+    print(f"I'm currently {line}")
 
 
 if __name__ == "__main__":
