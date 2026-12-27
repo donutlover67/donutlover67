@@ -2,7 +2,7 @@ name: Update profile
 
 on:
   schedule:
-    - cron: "23 10 * * *" # daily, 10:23 UTC
+    - cron: "7,22,37,52 * * * *" # every 15 minutes; GitHub may start it late
   workflow_dispatch: # the "Run workflow" button in the Actions tab
   push:
     branches: [main]
