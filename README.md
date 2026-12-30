@@ -6,6 +6,6 @@
 
 <img src="./assets/banner.svg" alt="Hi, I'm donutlover67" width="100%">
 
-- 🌱 I'm currently <!--now-->refining [Knot-Project](https://github.com/donutlover67/Knot-Project)<!--/now-->
+- 🌱 I'm currently <!--now-->refining [Camel-Up](https://github.com/donutlover67/Camel-Up)<!--/now-->
 - 📫 You can reach me at https://www.linkedin.com/in/bryan-xia-b64622325/
 
